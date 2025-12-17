@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Super Jeu | Étann Gérardot</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Couleurs Thématiques du Jeu (Basé sur le violet de l'image) */
+        :root {
+            --color-game-primary: #7B68EE; /* Violet moyen */
+            --color-game-secondary: #FF00FF; /* Magenta */
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Canvas qui prend tout le fond pour l'animation complexe */
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Effet de verre givré lumineux (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--color-game-primary), var(--color-game-secondary), #40E0D0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Animation de rebond pour les cartes */
+        .bounce-hover:hover {
+            transform: scale(1.05) rotate(1deg);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <canvas id="background-canvas"></canvas>
+
+    <nav class="fixed w-full z-50 top-0 py-4">
+        <div class="container mx-auto px-6">
+            <div class="glass-panel rounded-full px-6 py-3 flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold tracking-tight text-pink-600">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Retour aux Projets
+                </a>
+                <span class="text-xl font-bold" style="color: var(--color-game-primary);">Mon Super Jeu</span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="header" class="min-h-[60vh] flex items-center justify-center pt-24" style="background-color: #f7f0ff;">
+        <div class="container mx-auto px-6 text-center">
+            
+            <div class="w-full max-w-lg mx-auto mb-8 glass-panel rounded-3xl overflow-hidden p-4 shadow-2xl">
+                <div class="h-64 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-gamepad text-9xl text-white opacity-70"></i>
+                </div>
+            </div>
+
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-4 leading-tight">
+                <span class="gradient-text">Mon Super Jeu</span>
+            </h1>
+            <p class="text-2xl text-gray-700 max-w-4xl mx-auto font-medium">
+                **Une aventure narrative codée en C#.** C'est drôle, c'est émouvant, et le code est propre !
+            </p>
+            
+            <div class="mt-6 flex justify-center space-x-4">
+                <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-bold shadow-md">
+                    <i class="fa-brands fa-unity mr-2"></i> Unity
+                </span>
+                <span class="inline-block bg-pink-100 text-pink-700 px-4 py-2 rounded-full font-bold shadow-md">
+                    <i class="fa-solid fa-book-open mr-2"></i> Narratif
+                </span>
+                <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold shadow-md">
+                    <i class="fa-solid fa-code mr-2"></i> C# Propre
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section id="details" class="py-20">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 text-center" style="color: var(--color-game-primary);">
+                <i class="fa-solid fa-code-merge mr-3"></i> Code Propre & Âme
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <div class="glass-panel p-8 rounded-3xl bounce-hover shadow-xl border-4 border-indigo-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center bg-indigo-600 rounded-full text-white text-2xl mr-4">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-indigo-700">Expertise Technique : C# & Unity</h3>
+                    </div>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>Développement de systèmes en **C#** (Code propre, réutilisable).</li>
+                        <li>Utilisation avancée du moteur **Unity** pour l'optimisation et le rendu.</li>
+                        <li>Mise en place d'une architecture solide (Modèle/Vue/Contrôleur ou ECS).</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl bounce-hover shadow-xl border-4 border-pink-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 flex items-center justify-center bg-pink-600 rounded-full text-white text-2xl mr-4">
+                            <i class="fa-solid fa-face-grin-stars"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-pink-700">Expérience Émotionnelle & Scénario</h3>
+                    </div>
+                    <ul class="text-gray-600 space-y-2 list-disc list-inside">
+                        <li>Scénario complet : **drôle** pour accrocher, **émouvant** pour marquer.</li>
+                        <li>Conception d'un système de dialogue non-linéaire (Branchement d'histoire).</li>
+                        <li>Travail sur le **rythme narratif** et la progression de l'émotion.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="defis" class="py-20 bg-gray-50/70">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <h2 class="text-4xl font-bold mb-10 text-orange-600">
+                <i class="fa-solid fa-hand-fist mr-3"></i> Les Défis Relevés
+            </h2>
+
+            <div class="space-y-6 text-left">
+                
+                <div class="glass-panel p-6 rounded-2xl bounce-hover shadow-md border-l-4 border-l-green-500">
+                    <h3 class="text-xl font-bold mb-1">Défis 01 : Maintenir un Code "Propre"</h3>
+                    <p class="text-gray-600">
+                        Assurer une documentation complète et l'application des meilleures pratiques C# (SOLID, convention de nommage) même sous la pression du développement.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl bounce-hover shadow-md border-l-4 border-l-purple-500">
+                    <h3 class="text-xl font-bold mb-1">Défis 02 : Équilibrer Humour et Émotion</h3>
+                    <p class="text-gray-600">
+                        Le défi créatif majeur a été de faire rire le joueur sans nuire à la profondeur du message final, tout en assurant une chute émotionnelle marquante.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-12 mt-20">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold mb-4">Envie de Jouer ?</h3>
+            <p class="text-gray-400 mb-6">
+                Le jeu est actuellement en phase de finition. Si vous souhaitez tester une démo ou voir le code, contactez-moi !
+            </p>
+            <a href="mailto:etangerardot900@gmail.com" class="inline-block bg-white text-black font-bold px-10 py-4 rounded-full hover:bg-opacity-90 transition shadow-lg" style="color: var(--color-game-primary); border: 2px solid var(--color-game-primary);">
+                DEMANDER UN ACCÈS DÉMO
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // 1. LE CANVAS GÉNÉRATIF (Le code "Complexe")
+        const canvas = document.getElementById('background-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        // Configuration des formes (couleurs basées sur le thème du jeu)
+        const colors = ['#7B68EE', '#FF00FF', '#40E0D0', '#FF8C00'];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 20 + 5;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.speedY = (Math.random() - 0.5) * 2;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.x < 0 || this.x > width) this.speedX *= -1;
+                if (this.y < 0 || this.y > height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = 0.3;
+
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 20 : 50;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = p.color;
+                        ctx.globalAlpha = 0.1 * (1 - dist/150);
+                        ctx.lineWidth = 2;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
